@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio — Início</title>
+  <meta name="description" content="Portfólio pessoal — sobre, formação, projetos e contato.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho + Menu (aparece em todas as páginas) -->
+  <header>
+    <nav class="nav container" aria-label="Menu principal">
+      <strong>Meu Portfólio</strong>
+      <div>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="formacao.html">Formação</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+    <!-- Herói / Apresentação -->
+    <section class="card" style="margin-top:16px">
+      <h1>Olá, eu sou Aline Lambert</h1>
+      <p>Olá! Este é o meu portfólio online. Como estou começando na área de TI, este site é um dos meus primeiros trabalhos práticos. 
+        Nele compartilho um pouco sobre mim, minha formação e como falar comigo.</p>
+      <div style="margin-top:12px">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </section>
+
+    <!-- Chamadas rápidas para outras páginas -->
+    <section class="grid" style="margin-top:16px">
+      <article class="card">
+        <h2>Sobre mim</h2>
+        <p>Quem sou, hobbies e interesses.</p>
+        <p><a href="sobre.html">Ler mais →</a></p>
+      </article>
+
+      <article class="card">
+        <h2>Formação & Idiomas</h2>
+        <p>Graduação, cursos e níveis de idioma.</p>
+        <p><a href="formacao.html">Ver detalhes →</a></p>
+      </article>
+
+      <article class="card">
+        <h2>Portfólio</h2>
+        <p>Projetos e exercícios desenvolvidos.</p>
+        <p><a href="portfolio.html">Abrir portfólio →</a></p>
+      </article>
+
+      <article class="card">
+        <h2>Contato</h2>
+        <p>Fale comigo pelo formulário visual.</p>
+        <p><a href="contato.html">Ir para contato →</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 • Feito por Aline Lambert</footer>
+
+  <!-- Opcional: destaca o link ativo do menu -->
+  <script>
+    const here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav a').forEach(a=>{
+      const href = a.getAttribute('href');
+      if((here==='index.html' && href==='index.html') || href===here){
+        a.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-wrap{max-width:720px;margin:24px auto}
+    .contact-grid{display:grid;gap:12px}
+    @media(min-width:720px){
+      .contact-grid{grid-template-columns:1fr 1fr}
+      .contact-grid .full{grid-column:1 / -1}
+    }
+    .hint{font-size:.9rem;color:var(--muted)}
+    .success{display:none;margin-top:12px;padding:12px;border-radius:12px;
+             border:1px solid var(--primary);background:rgba(34,197,94,.08)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .ghost{border-color:var(--border)}
+    .ghost:hover{border-color:var(--primary)}
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho + Menu -->
+  <header>
+    <nav class="nav container" aria-label="Menu principal">
+      <strong>Meu Portfólio</strong>
+      <div>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="formacao.html">Formação</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container contact-wrap">
+    <section class="card">
+      <h1>Fale comigo</h1>
+      <p class="hint">Preencha os campos abaixo. Esta é uma <strong>simulação visual</strong> para a disciplina (não envia dados).</p>
+
+      <form aria-describedby="form-hint" onsubmit="return false" novalidate>
+        <div class="contact-grid">
+          <label class="full">Nome
+            <input type="text" placeholder="Seu nome completo" required aria-required="true">
+          </label>
+
+          <label>E-mail
+            <input type="email" placeholder="seuemail@exemplo.com" required aria-required="true">
+          </label>
+
+          <label>Assunto
+            <input type="text" placeholder="Ex.: Dúvida, orçamento, parceria">
+          </label>
+
+          <label class="full">Mensagem
+            <textarea placeholder="Como posso ajudar?" required aria-required="true"></textarea>
+          </label>
+        </div>
+
+        <div class="actions" style="margin-top:8px">
+          <button type="button" onclick="fakeSend()">Enviar (visual)</button>
+          <button type="reset" class="ghost">Limpar</button>
+        </div>
+
+        <div id="ok" class="success" role="status" aria-live="polite">
+          ✅ Mensagem simulada com sucesso! (Somente visual — não foi enviada.)
+        </div>
+
+        <p id="form-hint" class="hint" style="margin-top:8px">
+          * Este formulário é apenas demonstrativo para o trabalho.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 • Feito por Aline Lambert</footer>
+
+  <script src="script.js"></script>
+  <script>
+    function fakeSend(){
+      const box = document.getElementById('ok');
+      box.style.display = 'block';
+      box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+  </script>
+</body>
+</html>
